@@ -88,8 +88,16 @@ export function AiAssistantFab({ variant = 'app' }: AiAssistantFabProps) {
   }, [open, messages.length, loading, scrollToBottom])
 
   const suggestionChips = isLandingGuest
-    ? ['What is DriveEase?', 'How does the demo work?', 'How do I sign in?']
-    : ['How do I book a car?', 'What currency is used?', 'Where do admins mark payments paid?']
+    ? [
+        'What is DriveEase?',
+        'How does the demo work?',
+        'Suggest a fun weekend plan',
+      ]
+    : [
+        'How do I book a car?',
+        'What does PHP mean here?',
+        'Explain localStorage in simple terms',
+      ]
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -191,7 +199,9 @@ export function AiAssistantFab({ variant = 'app' }: AiAssistantFabProps) {
                   {BRAND_NAME} AI
                 </h2>
                 <p className="text-xs text-zinc-500">
-                  {isLandingGuest ? 'Ask about the demo & signing in' : 'Bookings, fleet & payments help'}
+                  {isLandingGuest
+                    ? 'Demo help & general chat'
+                    : 'App help, bookings, or anything else'}
                 </p>
               </div>
               <button
@@ -212,8 +222,8 @@ export function AiAssistantFab({ variant = 'app' }: AiAssistantFabProps) {
                   <div className="rounded-2xl border border-dashed border-zinc-200/90 bg-zinc-50/60 px-4 py-4 text-sm text-zinc-600">
                     <p className="leading-relaxed">
                       {isLandingGuest
-                        ? 'Try a quick question below, or type your own. I know how this demo works and can help you get started.'
-                        : 'Ask about cars, PHP pricing, GCash bookings, or what admins can do in this session.'}
+                        ? 'Ask about the demo, signing in, or anything else you’re curious about—general questions are welcome too.'
+                        : 'Ask about cars, bookings, payments, or chat about anything else: study tips, ideas, explanations—no need to stay on topic.'}
                     </p>
                     <p className="mt-3 text-xs text-zinc-500">
                       <kbd className="rounded border border-zinc-200 bg-white px-1.5 py-0.5 font-mono text-[10px] text-zinc-600">
@@ -311,7 +321,9 @@ export function AiAssistantFab({ variant = 'app' }: AiAssistantFabProps) {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={onTextareaKeyDown}
                   placeholder={
-                    isLandingGuest ? 'Ask anything about DriveEase…' : 'Ask about bookings, cars, payments…'
+                    isLandingGuest
+                      ? 'Ask about DriveEase or anything else…'
+                      : 'Message about the app or anything on your mind…'
                   }
                   className={`${ui.formTextarea} mt-0 min-h-[52px] max-h-[8rem] resize-y text-sm sm:min-h-[64px]`}
                   disabled={loading}
