@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* Ash-gray base + soft “candy” lavender / rose accents */
+  --color-brand-50: #f7f3fa;
+  --color-brand-100: #ebe3f4;
+  --color-brand-200: #dcccef;
+  --color-brand-300: #c4aee0;
+  --color-brand-400: #a88fd0;
+  --color-brand-500: #8f73bf;
+  --color-brand-600: #7a5daa;
+  --color-brand-700: #654892;
+  --color-brand-900: #3d2a5c;
+
+  /* Extra candy pop for gradients (rose dust) */
+  --color-candy-rose-300: #f0b8d0;
+  --color-candy-rose-400: #e894b8;
+}
+
+@keyframes ash-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate3d(14px, -28px, 0) rotate(5deg);
+  }
+  40% {
+    transform: translate3d(-12px, -52px, 0) rotate(-4deg);
+  }
+  60% {
+    transform: translate3d(20px, -36px, 0) rotate(3deg);
+  }
+  80% {
+    transform: translate3d(-8px, -18px, 0) rotate(-2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ash-particle-motion {
+    animation: none !important;
+  }
+}
+
+/* AI assistant typing indicator */
+@keyframes ai-thinking-dot {
+  0%,
+  70%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  35% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+.ai-thinking-dots span {
+  display: inline-block;
+  animation: ai-thinking-dot 1.05s ease-in-out infinite;
+}
+
+.ai-thinking-dots span:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.ai-thinking-dots span:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-thinking-dots span {
+    animation: none;
+    opacity: 0.55;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background-color: #f4f4f5;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+::selection {
+  background-color: var(--color-brand-200);
+  color: var(--color-brand-900);
+}
